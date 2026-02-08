@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday handsome!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a; /* Dark background for photos to pop */
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative; /* For absolute positioning of confetti/balloons */
+            min-height: 100vh; /* Ensure body takes full height for animations */
+        }
+
+        /* Background Music Controls */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        /* Photo Slideshow Container */
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4; /* Photos halki dikhengi taaki text dikhe */
+        }
+
+        .slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slideshow img.active {
+            opacity: 1;
+        }
+
+        /* Birthday Content */
+        .content {
+            padding-top: 100px;
+            position: relative; /* Ensure content is above animations */
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #ffeb3b;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation: bounce 2s infinite;
+        }
+
+        .wishes {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #ff4081;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn {
+            background: #ff4081;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Confetti Styles */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f; /* Pink */
+            border-radius: 50%;
+            animation: fall linear infinite;
+            z-index: 1;
+            opacity: 0; /* Hidden by default */
+        }
+
+        .confetti:nth-child(2n) { background-color: #0ff; /* Cyan */ }
+        .confetti:nth-child(3n) { background-color: #ff0; /* Yellow */ }
+        .confetti:nth-child(4n) { background-color: #f8f; /* Light pink */ }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Balloon Styles */
+        .balloon {
+            position: absolute;
+            width: 80px;
+            height: 90px;
+            background-color: #ff5722; /* Orange */
+            border-radius: 50%;
+            box-shadow: inset -10px -10px 0px rgba(0,0,0,0.2);
+            animation: floatUp ease-out forwards;
+            z-index: 2;
+            opacity: 0.8;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background-color: #ff5722;
+            bottom: -5px;
+            left: calc(50% - 7.5px);
+            border-radius: 0 0 50% 50%;
+            transform: rotate(180deg);
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background-color: white;
+            bottom: -55px;
+            left: calc(50% - 1px);
+        }
+
+        .balloon:nth-child(2n) { background-color: #8bc34a; } /* Green */
+        .balloon:nth-child(2n)::before { background-color: #8bc34a; }
+        .balloon:nth-child(3n) { background-color: #2196f3; } /* Blue */
+        .balloon:nth-child(3n)::before { background-color: #2196f3; }
+        .balloon:nth-child(4n) { background-color: #9c27b0; } /* Purple */
+        .balloon:nth-child(4n)::before { background-color: #9c27b0; }
+
+
+        @keyframes floatUp {
+            0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-1000px) translateX(50px) rotate(10deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slideshow" id="slideshow">
+        <img src="https://ibb.co/4RYnFXMh" class="active">
+        <img src="https://ibb.co/Q7v8RpnD">
+        <img src="https://ibb.co/B24b1jGSimage.jpg">
+	<img src="https://ibb.co/ZzLwbd3n.jpg">
+    </div>
+
+    <div class="content">
+        <h1>Happy Birthday, Mere Handsome! 🥳</h1>
+        
+        <div class="wishes">
+            <p>Janamdin ki bohot bohot badhaiyaan, Kulu❤️! 🎉 Har saal ki tarah is saal bhi aap chamakte rahe✨.</p>
+            <p>Aapki zindagi khushiyon se bhari ho, har sapna pura ho, aur success aapke kadam choome. Mazze karo!</p>
+            <p>Apni Dosti amar rahe! Aapke apne, [J&K]💞💕</p>
+        </div>
+
+        <button class="btn" onclick="playMusicAndAnimate()">Party Shuru Karo! 🎊</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://drive.google.com/file/d/1umBq1MC4l0ihHFVlJ-WjrogmHUWu73wW/view?usp=drive_link.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // --- Slideshow Logic ---
+        let currentSlide = 0;
+        const images = document.querySelectorAll('.slideshow img');
+        
+        setInterval(() => {
+            images[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % images.length;
+            images[currentSlide].classList.add('active');
+        }, 3000); // 3 seconds mein photo badlegi
+
+        // --- Music and Animation Trigger Function ---
+        function playMusicAndAnimate() {
+            const music = document.getElementById('bgMusic');
+            music.play();
+            alert("Party time! Music and animations activated! ✨");
+
+            // Confetti animation
+            createConfetti(100); // 100 confetti pieces
+            
+            // Balloon animation
+            createBalloons(5); // 5 balloons
+        }
+
+        // --- Confetti Generation ---
+        function createConfetti(num) {
+            for (let i = 0; i < num; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 5 + 's'; // Random delay
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's'; // Random duration
+                document.body.appendChild(confetti);
+
+                // Remove confetti after animation to prevent DOM clutter
+                confetti.addEventListener('animationend', () => confetti.remove());
+            }
+        }
+
+        // --- Balloon Generation ---
+        function createBalloons(num) {
+            for (let i = 0; i < num; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                // Random starting position for balloons
+                balloon.style.left = Math.random() * 80 + 10 + 'vw'; // 10% se 90% width tak
+                balloon.style.bottom = '-100px'; // Start from below the screen
+                balloon.style.animationDelay = Math.random() * 2 + 's';
+                balloon.style.animationDuration = (Math.random() * 5 + 8) + 's'; // Slower float
+                document.body.appendChild(balloon);
+
+                // Remove balloon after animation
+                balloon.addEventListener('animationend', () => balloon.remove());
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        /* Background Slider Setup */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .background-slider {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideAnimation 30s infinite; /* 5 photos x 6s = 30s */
+        }
+
+        /* Yahan apni photos ke links daalein */
+        .slide:nth-child(1) { background-image: url('https://ibb.co/4RYnFXMh'); animation-delay: 0s; }
+        .slide:nth-child(2) { background-image: url('https://ibb.co/Q7v8RpnD'); animation-delay: 6s; }
+        .slide:nth-child(3) { background-image: url('https://ibb.co/B24b1jGS'); animation-delay: 12s; }
+        .slide:nth-child(4) { background-image: url('https://ibb.co/ZzLwbd3n'); animation-delay: 18s; }
+        .slide:nth-child(5) { background-image: url('https://ibb.co/VWTj5Z5B'); animation-delay: 24s; }
+
+        @keyframes slideAnimation {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            20% { opacity: 1; }
+            30% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Overlay Text Styling */
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4); /* Background thoda dark karne ke liye */
+            color: white;
+            text-align: center;
+        }
+
+        h1 { font-size: 4rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        p { font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="background-slider">
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+    </div>
+
+    <div class="content">
+        <h1>Happy Birthday! 🎂</h1>
+        <p>Aapka din bahut shubh ho!</p>
+    </div>
+
+</body>
+</html>
+
+<audio id="birthdayMusic" autoplay loop>
+    <source src="https://drive.google.com/file/d/1umBq1MC4l0ihHFVlJ-WjrogmHUWu73wW/view?usp=drive_link.mp3" type="audio/mpeg">
+    Aapka browser audio support nahi karta.
+</audio>
+
+<script>
+    // Browser ki policy hoti hai ki music bina click ke start nahi hota
+    // Isliye screen par kahi bhi click karne par music start ho jayega
+    window.addEventListener('click', function() {
+        var audio = document.getElementById('birthdayMusic');
+        if (audio.paused) {
+            audio.play();
+        }
+    });
+</script>
